@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gestion des personnes</title>
+    <!-- Feuille de style servie depuis static (diapos 115?116). -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <main class="page">
+      <h1>Gestion des personnes</h1>
+      <table>
+        <thead>
+          <tr><th>N?</th><th>Nom</th><th>Pr?nom</th><th>Points</th></tr>
+        </thead>
+        <tbody>
+          <!-- Boucle Jinja pour cr?er une ligne par personne (diapos 136?140). -->
+          {% for person in persons %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ person.nom }}</td>
+            <td>{{ person.prenom }}</td>
+            <td>{{ person.points }}</td>
+          </tr>
+          {% else %}
+          <tr><td colspan="4">Aucune personne enregistr?e.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <section class="summary" aria-label="R?sum?">
+        <p>{{ lignes }} ligne(s)</p>
+        <p>Total point(s) = {{ points }}</p>
+      </section>
+      <nav class="actions" aria-label="Actions">
+        <a class="button" href="{{ url_for('form_add') }}">Ajouter</a>
+        <a class="button danger" href="{{ url_for('form_delete') }}">Supprimer</a>
+        <a class="button secondary" href="{{ url_for('data_json') }}">Console Tableau</a>
+      </nav>
+    </main>
+  </body>
+</html>

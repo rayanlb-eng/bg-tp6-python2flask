@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Supprimer une personne</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <main class="page form-page">
+      <h1>Supprimer une personne</h1>
+      <!-- Formulaire POST de s?lection (diapos 117 et 130?132). -->
+      <form action="{{ url_for('delete_person') }}" method="post">
+        <label for="form_id">ID de la personne</label>
+        <select id="form_id" name="id" required>
+          {% for person in persons %}
+          <option value="{{ loop.index0 }}">{{ loop.index }} ? {{ person.prenom }} {{ person.nom }}</option>
+          {% endfor %}
+        </select>
+        <div class="actions">
+          <button class="danger" type="submit">Supprimer</button>
+          <a class="button secondary" href="{{ url_for('index') }}">Annuler</a>
+        </div>
+      </form>
+    </main>
+  </body>
+</html>

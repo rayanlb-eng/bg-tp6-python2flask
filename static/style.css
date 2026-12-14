@@ -1,0 +1,118 @@
+/* Mise en page et pr?sentation de l'interface. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 32px 18px;
+  color: #1e293b;
+  background: #f1f5f9;
+  font-family: Arial, sans-serif;
+}
+
+.page {
+  width: min(900px, 100%);
+  margin: 0 auto;
+  padding: 30px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgb(15 23 42 / 9%);
+}
+
+h1 {
+  margin: 0 0 24px;
+  color: #0f172a;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 12px;
+  border: 1px solid #dbe2ea;
+  text-align: left;
+}
+
+th {
+  color: #fff;
+  background: #087eae;
+}
+
+.summary,
+.actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.summary {
+  padding: 4px 14px;
+  background: #f1f5f9;
+}
+
+.form-page {
+  max-width: 560px;
+}
+
+form label {
+  display: block;
+  margin: 16px 0 6px;
+  font-weight: 700;
+}
+
+form input,
+form select {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font: inherit;
+}
+
+.button,
+button {
+  display: inline-block;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 7px;
+  color: #fff;
+  background: #087eae;
+  text-decoration: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.secondary {
+  color: #1e293b;
+  background: #e2e8f0;
+}
+
+.danger {
+  color: #fff;
+  background: #c0394b;
+}
+
+pre {
+  overflow: auto;
+  padding: 18px;
+  border-radius: 8px;
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+@media (max-width: 560px) {
+  .page {
+    padding: 20px 14px;
+  }
+
+  .summary,
+  .actions {
+    flex-wrap: wrap;
+  }
+}

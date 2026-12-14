@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ajouter une personne</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <main class="page form-page">
+      <h1>Ajouter une personne</h1>
+      <!-- Envoi des champs au serveur avec POST (diapos 117 et 130?132). -->
+      <form action="{{ url_for('add_person') }}" method="post">
+        <label for="form_nom">Nom</label>
+        <input id="form_nom" name="nom" type="text" required>
+        <label for="form_prenom">Pr?nom</label>
+        <input id="form_prenom" name="prenom" type="text" required>
+        <label for="form_points">Points</label>
+        <input id="form_points" name="points" type="number" step="1" required>
+        <div class="actions">
+          <button type="submit">Ajouter</button>
+          <a class="button secondary" href="{{ url_for('index') }}">Annuler</a>
+        </div>
+      </form>
+    </main>
+  </body>
+</html>
